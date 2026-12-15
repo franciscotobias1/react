@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import useSWR from "swr";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -14,7 +15,7 @@ const fetcher = async (url: string): Promise<Product> => {
   return response.json();
 };
 
-export default function ProdutoPage() {
+function ProdutoPageContent() {
   const params = useParams<{ id: string }>();
   const { data, error, isLoading } = useSWR<Product>(
     `https://deisishop.pw.deisi.ulusofona.pt/products/${params.id}`,
@@ -30,5 +31,13 @@ export default function ProdutoPage() {
       <Link href="/produtos" className="underline">← Voltar</Link>
       <ProdutoDetalhe product={data} />
     </main>
+  );
+}
+
+export default function ProdutoPage() {
+  return (
+    <Suspense fallback={<p>A carregar...</p>}>
+      <ProdutoPageContent />
+    </Suspense>
   );
 }
