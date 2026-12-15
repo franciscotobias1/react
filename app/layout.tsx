@@ -35,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Link href="/contador">Contador</Link>
           <Link href="/input">Input</Link>
           <Link href="/likes">Likes</Link>
+          <Link href="/produtos">Produtos</Link>
           </nav>
         </header>
         
